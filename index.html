@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT WORLD — Компьютер Әлемі</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #060b19;
+      --bg-card: rgba(15, 25, 56, 0.78);
+      --bg-elevated: rgba(24, 38, 82, 0.92);
+      --text-main: #eef4ff;
+      --text-muted: #9fb2d9;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #9d4edd;
+      --neon-pink: #ff2a85;
+      --neon-green: #10b981;
+      --border-glow: rgba(0, 240, 255, 0.28);
+      --shadow-neon: 0 0 24px rgba(0, 240, 255, 0.16);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #eef3ff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-elevated: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --neon-cyan: #0284c7;
+      --neon-purple: #7c3aed;
+      --neon-pink: #db2777;
+      --neon-green: #059669;
+      --border-glow: rgba(2, 132, 199, 0.25);
+      --shadow-neon: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(157, 78, 221, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(0, 240, 255, 0.18), transparent 42%),
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(157, 78, 221, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      animation: bgShift 18s linear infinite;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 44px 44px, 44px 44px; }
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(14px);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-glow);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: var(--neon-cyan);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--border-glow);
+      color: var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+    }
+
+    button:hover, .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    section.section-block {
+      padding: 64px 0;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    section.section-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .hero {
+      padding: 54px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-3d-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-neon);
+      perspective: 900px;
+      text-align: center;
+    }
+
+    .pc-3d {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      animation: floatPc 4.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes floatPc {
+      0%, 100% { transform: translateY(0px) rotateY(-5deg) rotateX(3deg); }
+      50% { transform: translateY(-12px) rotateY(5deg) rotateX(-2deg); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-neon);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #fff;
+      border: none;
+    }
+
+    .device-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .device-svg-wrap {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 240, 255, 0.05);
+      border-radius: 14px;
+      border: 1px dashed var(--border-glow);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(157, 78, 221, 0.2);
+      color: var(--neon-cyan);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid var(--border-glow);
+      text-align: left;
+    }
+
+    th {
+      background: rgba(0, 240, 255, 0.12);
+    }
+
+    .flow-pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .flow-step {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .flow-step.active-step {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+      transform: scale(1.04);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+      transition: width 0.4s ease;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      margin-top: 8px;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--neon-green);
+    }
+
+    .option-btn.wrong {
+      background: rgba(255, 42, 133, 0.25);
+      border-color: var(--neon-pink);
+    }
+
+    .qr-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    #qrcode-container {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto;
+    }
+
+    .ai-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.55);
+      font-size: 1.8rem;
+      animation: pulseBot 2.5s infinite;
+    }
+
+    @keyframes pulseBot {
+      0%, 100% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.45); }
+      50% { box-shadow: 0 0 32px rgba(157, 78, 221, 0.75); }
+    }
+
+    .ai-modal {
+      position: fixed;
+      right: 22px;
+      bottom: 98px;
+      width: min(410px, calc(100vw - 32px));
+      height: 520px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--neon-cyan);
+      border-radius: 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      z-index: 125;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ai-modal.open {
+      display: flex;
+    }
+
+    .ai-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(157, 78, 221, 0.22));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-glow);
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid var(--border-glow);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #fff;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border-glow);
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-glow);
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .certificate-box {
+      background: linear-gradient(135deg, #0b1633, #1d1442);
+      color: #f8fafc;
+      border: 3px solid #00f0ff;
+      border-radius: 22px;
+      padding: 32px;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+    }
+
+    @media (max-width: 960px) {
+      .hero, .qr-panel, .grid-3, .grid-4, .flow-pipeline {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      header.topbar, .ai-fab, .ai-modal, .no-print, section:not(#cert-section) {
+        display: none !important;
+      }
+      #cert-section {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" onclick="playSound('click')">
+        <span>🌐 IT WORLD</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#lessons" onclick="playSound('click')">Сабақтар</a>
+        <a href="#games" onclick="playSound('click')">Ойындар</a>
+        <a href="#quiz" onclick="playSound('click')">Тест</a>
+        <a href="#qr-section" onclick="playSound('click')">QR-код</a>
+        <a href="#extras" onclick="playSound('click')">Жетістік & Сертификат</a>
+      </nav>
+      <div class="hud-controls">
+        <span class="pill">⭐ <span id="hud-xp">0</span> XP</span>
+        <span class="pill">🏅 <span id="hud-rank">IT бастаушы</span></span>
+        <button class="btn-sm" onclick="toggleSound()" id="sound-btn" title="Дыбыс">🔊 Дыбыс</button>
+        <button class="btn-sm" onclick="toggleMusic()" id="music-btn" title="Фондық әуен">🎵 Әуен</button>
+        <button class="btn-sm" onclick="toggleTheme()" id="theme-btn" title="Режим">🌗 Тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. БАСТЫ БЕТ -->
+    <section id="home" class="section-block visible">
+      <div class="container hero">
+        <div>
+          <span class="badge-tag">ВИРТУАЛДЫ ИНТЕРАКТИВТІ ПЛАТФОРМА</span>
+          <h1>IT WORLD — КОМПЬЮТЕР ӘЛЕМІНЕ ҚОШ КЕЛДІҢ!</h1>
+          <p class="lead">Ақпаратты енгізу және шығару құрылғыларын бірге үйренейік!</p>
+          <div class="hero-actions">
+            <a href="#lessons" class="btn btn-primary" onclick="playSound('click')">📘 Сабақты бастау</a>
+            <a href="#games" class="btn btn-secondary" onclick="playSound('click')">🎮 Ойындарға өту</a>
+            <button class="btn" onclick="openAiChat()">🤖 AI көмекшіден сұрау</button>
+          </div>
+          <div class="card" style="margin-top: 12px;">
+            <strong>Сабақты орындау прогресі:</strong>
+            <div class="progress-track">
+              <div class="progress-fill" id="main-progress-bar"></div>
+            </div>
+            <small style="color: var(--text-muted);" id="main-progress-text">0% орындалды</small>
+          </div>
+        </div>
+
+        <div class="hero-3d-box">
+          <svg class="pc-3d" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="45" y="25" width="270" height="165" rx="16" fill="#0f1b3d" stroke="#00f0ff" stroke-width="3"/>
+            <rect x="60" y="40" width="240" height="132" rx="8" fill="#071026"/>
+            <circle cx="145" cy="105" r="28" stroke="#9d4edd" stroke-width="3"/>
+            <circle cx="215" cy="105" r="28" stroke="#00f0ff" stroke-width="3"/>
+            <path d="M173 105H187" stroke="#00f0ff" stroke-width="3" stroke-dasharray="4 4"/>
+            <rect x="155" y="190" width="50" height="22" fill="#1e2952"/>
+            <rect x="120" y="212" width="120" height="10" rx="5" fill="#00f0ff"/>
+            <rect x="55" y="236" width="250" height="28" rx="6" fill="#16244d" stroke="#9d4edd" stroke-width="2"/>
+            <g fill="#00f0ff" opacity="0.8">
+              <rect x="70" y="244" width="14" height="10" rx="2"/>
+              <rect x="90" y="244" width="14" height="10" rx="2"/>
+              <rect x="110" y="244" width="14" height="10" rx="2"/>
+              <rect x="130" y="244" width="14" height="10" rx="2"/>
+              <rect x="150" y="244" width="75" height="10" rx="2"/>
+              <rect x="232" y="244" width="14" height="10" rx="2"/>
+              <rect x="252" y="244" width="14" height="10" rx="2"/>
+              <rect x="272" y="244" width="18" height="10" rx="2"/>
+            </g>
+          </svg>
+          <p style="margin-top: 8px; font-weight: 700; color: var(--neon-cyan);">3D Кибер-Жүйе Белсенді</p>
+          <div style="margin-top: 10px;">
+            <div id="hero-qr-preview" style="display:inline-block; background:#fff; padding:8px; border-radius:10px;"></div>
+            <div><a href="#qr-section" style="font-size:0.82rem; color:var(--neon-cyan);">QR-код бөліміне өту →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ТАҚЫРЫПТЫ ТОЛЫҚ ТҮСІНДІРУ (1-6 ТАҚЫРЫПТАР) -->
+    <section id="lessons" class="section-block">
+      <div class="container">
+        <h2 class="section-title">📚 Оқу Бөлімі: Толық Түсіндірме</h2>
+        <p class="section-sub">6 негізгі тақырыпты зерттеп, әрқайсысын оқылды деп белгілеңіз (+25 XP).</p>
+
+        <div class="tabs" id="topic-tabs">
+          <button class="btn tab-btn active" onclick="selectTopic(1, this)">1. Ақпарат дегеніміз не?</button>
+          <button class="btn tab-btn" onclick="selectTopic(2, this)">2. Енгізу құрылғылары</button>
+          <button class="btn tab-btn" onclick="selectTopic(3, this)">3. Шығару құрылғылары</button>
+          <button class="btn tab-btn" onclick="selectTopic(4, this)">4. Айырмашылығы</button>
+          <button class="btn tab-btn" onclick="selectTopic(5, this)">5. Ақпараттың өту жолы</button>
+          <button class="btn tab-btn" onclick="selectTopic(6, this)">6. Күнделікті өмірде</button>
+        </div>
+
+        <div id="topic-content-area" class="card"></div>
+      </div>
+    </section>
+
+    <!-- 6. ИНТЕРАКТИВТІ ОЙЫНДАР (8 ОЙЫН) -->
+    <section id="games" class="section-block">
+      <div class="container">
+        <h2 class="section-title">🎮 Интерактивті Ойындар Алаңы (8 Ойын)</h2>
+        <p class="section-sub">Әр ойынды ойнап, ұпай жинаңыз және дұрыс жауаптармен біліміңізді бекітіңіз.</p>
+
+        <div class="grid-4" style="margin-bottom: 22px;">
+          <button class="btn" onclick="startGame(1)">1. Құрылғыны тап</button>
+          <button class="btn" onclick="startGame(2)">2. Қай топқа жатады?</button>
+          <button class="btn" onclick="startGame(3)">3. Сәйкестендір</button>
+          <button class="btn" onclick="startGame(4)">4. Құпия құрылғы</button>
+          <button class="btn" onclick="startGame(5)">5. Жылдам жауап</button>
+          <button class="btn" onclick="startGame(6)">6. Қате тап</button>
+          <button class="btn" onclick="startGame(7)">7. Компьютерді құрастыр</button>
+          <button class="btn" onclick="startGame(8)">8. IT миллионер</button>
+        </div>
+
+        <div id="game-stage" class="card"></div>
+      </div>
+    </section>
+
+    <!-- 7. ТЕСТ ЖӘНЕ БІЛІМДІ ТЕКСЕРУ (15 СҰРАҚ) -->
+    <section id="quiz" class="section-block">
+      <div class="container">
+        <h2 class="section-title">📝 Қорытынды Тест (15 Сұрақ)</h2>
+        <p class="section-sub">Әр сұрақта 4 нұсқа бар. Жауап берген соң бірден түсіндірме мен ұпай есептеледі.</p>
+        <div id="quiz-stage" class="card"></div>
+      </div>
+    </section>
+
+    <!-- 5. QR-КОД БӨЛІМІ -->
+    <section id="qr-section" class="section-block">
+      <div class="container">
+        <h2 class="section-title">📱 QR-Код — Сайтқа Тікелей Кіру</h2>
+        <p class="section-sub">Жарияланған сайттың нақты URL мекенжайынан QR-код жасалып, телефон камерасымен ашуға дайындалады.</p>
+
+        <div class="card qr-panel">
+          <div style="text-align: center;">
+            <div id="qrcode-container"></div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+              <button class="btn btn-sm" onclick="openQrZoom()">🔍 Үлкейтіп ашу</button>
+              <button class="btn btn-primary btn-sm" onclick="downloadQrPng()">💾 PNG сақтау</button>
+            </div>
+          </div>
+          <div>
+            <label for="site-url-input" style="font-weight:700; display:block; margin-bottom:6px;">
+              Жарияланған сайт сілтемесі (URL):
+            </label>
+            <input id="site-url-input" type="text" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border-glow); background:var(--bg-main); color:var(--text-main); margin-bottom:10px;" />
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="applyCustomUrl()">🔄 QR-кодты жаңарту</button>
+            </div>
+            <p id="qr-status-note" style="margin-top:12px; font-size:0.9rem; color:var(--text-muted);"></p>
+            <p style="margin-top:8px; font-size:0.9rem;">
+              Нақты сілтеме: <a id="live-url-link" href="#" target="_blank" style="color:var(--neon-cyan); font-weight:700;"></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 & 9. ЖЕТІСТІКТЕР, ҚОСЫМША ФУНКЦИЯЛАР ЖӘНЕ СЕРТИФИКАТ -->
+    <section id="extras" class="section-block">
+      <div class="container">
+        <h2 class="section-title">🏆 Жетістіктер, Қызықты Фактілер және Сертификат</h2>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="card">
+            <h3>💡 Қызықты IT Факті</h3>
+            <p id="fact-text" style="margin: 12px 0; color: var(--text-muted);"></p>
+            <button class="btn btn-sm" onclick="nextFact()">Келесі факт</button>
+          </div>
+
+          <div class="card">
+            <h3>❓ Күннің Сұрағы</h3>
+            <p id="daily-q-text" style="margin: 12px 0; font-weight: 600;"></p>
+            <div id="daily-q-options"></div>
+            <p id="daily-q-result" style="margin-top: 8px; font-size: 0.88rem; color: var(--neon-green);"></p>
+          </div>
+
+          <div class="card">
+            <h3>🎖️ Жетістік Белгілері</h3>
+            <div id="badges-list" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div id="cert-section" class="card" style="margin-bottom: 24px;">
+          <h3>🎓 Анимациялық Сертификат</h3>
+          <p style="color: var(--text-muted); margin: 8px 0 14px;">
+            Оқушының аты-жөнін енгізіп, тапсырмаларды орындағаннан кейін сертификатты алыңыз.
+          </p>
+          <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+            <input id="student-name-input" type="text" placeholder="Оқушының аты-жөні (мыс: Айдана Серікқызы)" style="flex:1; min-width:240px; padding:10px 12px; border-radius:10px; border:1px solid var(--border-glow); background:var(--bg-main); color:var(--text-main);" />
+            <button class="btn btn-primary" onclick="issueCertificate()">✨ Сертификатты жаңарту</button>
+            <button class="btn" onclick="window.print()">🖨️ Басып шығару / PDF</button>
+          </div>
+          <div class="certificate-box">
+            <div style="font-size:0.9rem; letter-spacing:2px; color:#00f0ff;">IT WORLD — КОМПЬЮТЕР ӘЛЕМІ</div>
+            <h2 style="font-size:2rem; margin:10px 0;">СЕРТИФИКАТ</h2>
+            <p>Бұл сертификат беріледі:</p>
+            <div id="cert-student-name" style="font-size:1.7rem; font-weight:800; color:#fde047; margin:10px 0;">Құрметті Оқушы</div>
+            <p style="max-width:520px; margin:0 auto 14px;">
+              «Ақпаратты енгізу және шығару құрылғылары» тақырыбын сәтті меңгергені үшін марапатталады.
+            </p>
+            <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:12px; font-size:0.92rem; color:#cbd5e1;">
+              <span>Ұпай: <strong id="cert-xp">0 XP</strong></span>
+              <span>Дәреже: <strong id="cert-rank">IT бастаушы</strong></span>
+              <span>Күні: <strong id="cert-date"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📌 Бүгін не үйрендік? (Қорытынды)</h3>
+          <ul style="margin-top:10px; padding-left:20px; color:var(--text-muted);">
+            <li>Ақпараттың түрлерін (мәтіндік, сандық, графикалық, дыбыстық, бейне) және оны өңдеу кезеңдерін ажырата білдік.</li>
+            <li>Енгізу (пернетақта, тінтуір, микрофон, сканер, сенсорлық экран т.б.) және шығару (монитор, принтер, колонка, проектор, плоттер т.б.) құрылғыларының қызметін меңгердік.</li>
+            <li>Компьютер ішіндегі деректердің «Енгізу → Өңдеу (ЖЖҚ/Процессор) → Сақтау → Шығару» жолын түсіндік.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. AI КӨМЕКШІ — IT BOT -->
+  <button class="ai-fab" onclick="toggleAiChat()" title="IT BOT — AI Көмекші">🤖</button>
+
+  <div class="ai-modal" id="ai-modal">
+    <div class="ai-header">
+      <div>
+        <strong>🤖 IT BOT</strong>
+        <div id="ai-mode-badge" style="font-size:0.75rem; color:var(--neon-cyan);">Демо режим (API кілті қосылмаған)</div>
+      </div>
+      <button class="btn-sm" onclick="toggleAiChat()">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div style="padding:0 12px 8px; display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="btn-sm" onclick="quickAsk('Принтер мен сканердің айырмашылығы қандай?')">Принтер vs Сканер</button>
+      <button class="btn-sm" onclick="quickAsk('Маған тест құрастырып берші')">Тест құрау</button>
+    </div>
+    <div class="ai-input-row">
+      <input id="ai-input" type="text" placeholder="IT BOT-қа сұрақ жазыңыз..." onkeydown="if(event.key==='Enter') sendAiMessage()" />
+      <button class="btn-primary btn-sm" onclick="sendAiMessage()">Жіберу</button>
+    </div>
+  </div>
+
+  <!-- QR ҮЛКЕЙТУ МОДАЛЬДЫ ТЕРЕЗЕСІ -->
+  <div class="modal-backdrop" id="qr-zoom-modal" onclick="if(event.target===this) closeQrZoom()">
+    <div class="card" style="text-align:center; max-width:380px; width:100%;">
+      <h3>📱 Сайтқа тікелей өту QR-коды</h3>
+      <div id="qrcode-zoom-box" style="background:#fff; padding:18px; border-radius:16px; display:inline-block; margin:14px 0;"></div>
+      <p id="qr-zoom-url" style="font-size:0.85rem; word-break:break-all; color:var(--neon-cyan); margin-bottom:12px;"></p>
+      <button class="btn btn-sm" onclick="closeQrZoom()">Жабу</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= КҮЙ ЖӘНЕ САҚТАУ =================
+    const STORAGE_KEY = "it_world_state_v1";
+    const defaultState = {
+      xp: 0,
+      readTopics: [],
+      completedGames: [],
+      badges: [],
+      studentName: "",
+      soundOn: true,
+      musicOn: false,
+      theme: "dark",
+      customUrl: ""
+    };
+
+    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    let audioCtx = null;
+    let musicInterval = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHud();
+    }
+
+    function getRank(xp) {
+      if (xp >= 250) return "IT сарапшысы";
+      if (xp >= 100) return "Құрылғылар білгірі";
+      return "IT бастаушы";
+    }
+
+    function addXp(points, badgeName = null) {
+      state.xp += points;
+      if (badgeName && !state.badges.includes(badgeName)) {
+        state.badges.push(badgeName);
+      }
+      playSound("win");
+      saveState();
+    }
+
+    function updateHud() {
+      document.getElementById("hud-xp").textContent = state.xp;
+      document.getElementById("hud-rank").textContent = getRank(state.xp);
+      document.getElementById("cert-xp").textContent = state.xp + " XP";
+      document.getElementById("cert-rank").textContent = getRank(state.xp);
+
+      const totalSteps = 6 + 8 + 1;
+      const doneSteps = state.readTopics.length + state.completedGames.length + (state.badges.includes("Тест шебері") ? 1 : 0);
+      const pct = Math.min(100, Math.round((doneSteps / totalSteps) * 100));
+      document.getElementById("main-progress-bar").style.width = pct + "%";
+      document.getElementById("main-progress-text").textContent = `${pct}% орындалды (${doneSteps}/${totalSteps} бөлім)`;
+
+      const badgesBox = document.getElementById("badges-list");
+      const allBadges = ["Алғашқы қадам", "Ойыншы", "Тест шебері", "Зерттеуші"];
+      badgesBox.innerHTML = allBadges.map(b => {
+        const earned = state.badges.includes(b);
+        return `<span class="pill" style="opacity:${earned ? 1 : 0.45};">${earned ? "🏅" : "🔒"} ${b}</span>`;
+      }).join("");
+    }
+
+    // ================= ДЫБЫС, ӘУЕН ЖӘНЕ ТЕМА =================
+    function playSound(type = "click") {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "win") {
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+        } else if (type === "err") {
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.1);
+        } else {
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        }
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 Дыбыс" : "🔇 Дыбыс";
+      saveState();
+    }
+
+    function toggleMusic() {
+      state.musicOn = !state.musicOn;
+      document.getElementById("music-btn").textContent = state.musicOn ? "🎶 Әуен (Қосулы)" : "🎵 Әуен";
+      if (state.musicOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [261.63, 329.63, 392.0, 523.25];
+        let idx = 0;
+        musicInterval = setInterval(() => {
+          if (!state.musicOn) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[idx % notes.length];
+          gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.46);
+          idx++;
+        }, 550);
+      } else {
+        clearInterval(musicInterval);
+      }
+      saveState();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    }
+
+    // ================= 3D SVG ҚҰРЫЛҒЫ ИЛЛЮСТРАЦИЯЛАРЫ =================
+    function getDeviceSvg(id) {
+      const icons = {
+        keyboard: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="8" y="16" width="80" height="40" rx="6" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><path d="M18 28h10M34 28h10M50 28h10M66 28h12M18 40h14M38 40h24M68 40h10" stroke="#9d4edd" stroke-width="3" stroke-linecap="round"/></svg>`,
+        mouse: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="34" y="12" width="28" height="48" rx="14" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><line x1="48" y1="12" x2="48" y2="32" stroke="#00f0ff" stroke-width="2"/><line x1="48" y1="20" x2="48" y2="27" stroke="#ff2a85" stroke-width="3" stroke-linecap="round"/></svg>`,
+        mic: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="38" y="12" width="20" height="32" rx="10" fill="#9d4edd" stroke="#00f0ff" stroke-width="2"/><path d="M28 34a20 20 0 0 0 40 0M48 54v10M36 64h24" stroke="#00f0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+        webcam: `<svg width="96" height="72" viewBox="0 0 96 72"><circle cx="48" cy="30" r="18" fill="#1e2952" stroke="#00f0ff" stroke-width="2.5"/><circle cx="48" cy="30" r="8" fill="#00f0ff"/><path d="M36 52h24l6 10H30z" fill="#9d4edd"/></svg>`,
+        scanner: `<svg width="96" height="72" viewBox="0 0 96 72"><polygon points="20,44 76,44 84,56 12,56" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><line x1="22" y1="50" x2="74" y2="50" stroke="#10b981" stroke-width="3"/></svg>`,
+        joystick: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="24" y="44" width="48" height="14" rx="5" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><line x1="48" y1="44" x2="56" y2="22" stroke="#9d4edd" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="20" r="7" fill="#ff2a85"/></svg>`,
+        touchscreen: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="22" y="10" width="52" height="52" rx="6" fill="#0f1b3d" stroke="#00f0ff" stroke-width="2.5"/><circle cx="54" cy="38" r="7" fill="#00f0ff" opacity="0.45"/><path d="M54 38l10 14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        tablet: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="16" y="16" width="54" height="40" rx="4" fill="#16244d" stroke="#9d4edd" stroke-width="2"/><line x1="74" y1="20" x2="54" y2="42" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/></svg>`,
+        barcode: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="24" y="16" width="48" height="40" rx="4" fill="#ffffff"/><path d="M32 22v28M39 22v28M44 22v28M52 22v28M58 22v28M64 22v28" stroke="#0f172a" stroke-width="2.5"/><line x1="20" y1="36" x2="76" y2="36" stroke="#ff2a85" stroke-width="2"/></svg>`,
+        monitor: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="18" y="12" width="60" height="38" rx="4" fill="#0f1b3d" stroke="#00f0ff" stroke-width="2.5"/><rect x="24" y="18" width="48" height="26" fill="#00f0ff" opacity="0.2"/><path d="M42 50h12l3 10H39z" fill="#9d4edd"/></svg>`,
+        printer: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="24" y="26" width="48" height="24" rx="4" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><rect x="34" y="12" width="28" height="14" fill="#e2e8f0"/><rect x="34" y="44" width="28" height="16" fill="#f8fafc" stroke="#00f0ff"/></svg>`,
+        speaker: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="30" y="12" width="36" height="48" rx="6" fill="#1e2952" stroke="#9d4edd" stroke-width="2"/><circle cx="48" cy="24" r="5" fill="#00f0ff"/><circle cx="48" cy="43" r="10" fill="#0f172a" stroke="#00f0ff" stroke-width="2"/></svg>`,
+        headphones: `<svg width="96" height="72" viewBox="0 0 96 72"><path d="M24 42V32a24 24 0 0 1 48 0v10" stroke="#00f0ff" stroke-width="3" fill="none"/><rect x="18" y="36" width="12" height="20" rx="5" fill="#9d4edd"/><rect x="66" y="36" width="12" height="20" rx="5" fill="#9d4edd"/></svg>`,
+        projector: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="20" y="28" width="44" height="22" rx="5" fill="#1e2952" stroke="#00f0ff" stroke-width="2"/><circle cx="58" cy="39" r="6" fill="#00f0ff"/><polygon points="64,35 86,22 86,56 64,43" fill="#00f0ff" opacity="0.22"/></svg>`,
+        plotter: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="16" y="16" width="64" height="42" rx="4" fill="#16244d" stroke="#00f0ff" stroke-width="2"/><rect x="24" y="24" width="48" height="26" fill="#f8fafc"/><path d="M28 45L42 30l12 10 14-14" stroke="#9d4edd" stroke-width="2.5" fill="none"/></svg>`
+      };
+      return icons[id] || icons.monitor;
+    }
+
+    // ================= ҚҰРЫЛҒЫЛАР ДЕРЕГІ =================
+    const inputDevices = [
+      { id: "keyboard", name: "Пернетақта", purpose: "Мәтін, сан және командалар енгізу", how: "Пернені басқанда электрлік скан-код қалыптасып, контроллер арқылы компьютерге беріледі.", where: "Мектепте, кеңседе, үйде, бағдарламалауда", example: "Құжат теру немесе іздеу жолағына сөз жазу", fact: "Алғашқы пернетақталар жазу машинкаларынан бастау алған; QWERTY орналасуы 1870-жылдары пайда болды." },
+      { id: "mouse", name: "Тінтуір", purpose: "Экрандағы меңзерді басқару және нысандарды таңдау", how: "Оптикалық немесе лазерлік сенсор беттің қозғалысын тіркеп, координаталарға айналдырады.", where: "Компьютерлік жұмыс орындарында, дизайнда, ойындарда", example: "Файлды ашу үшін екі рет шерту немесе терезені сүйреу", fact: "Алғашқы тінтуір 1964 жылы Дуглас Энгельбартпен ағаш корпуста жасалған." },
+      { id: "mic", name: "Микрофон", purpose: "Дыбысты және дауысты компьютерге енгізу", how: "Ауа тербелісі мембрананы қозғап, аналогтық сигналды цифрлық кодқа (АЦП) түрлендіреді.", where: "Бейнеқоңырауларда, студияларда, дауыстық көмекшілерде", example: "Онлайн сабақта сұрақ қою немесе дауыс жазу", fact: "Заманауи смартфондарда шуды басу үшін бірнеше микрофон қатар жұмыс істейді." },
+      { id: "webcam", name: "Веб-камера", purpose: "Бейне және фотосуреттерді нақты уақытта түсіру", how: "Жарық CMOS/CCD матрицасына түсіп, бейнекадрлар легіне айналады.", where: "Қашықтан оқуда, бейнеконференцияларда, стримингте", example: "Онлайн кездесу кезінде бейнені көрсету", fact: "Ең алғашқы веб-камера 1991 жылы Кембридж университетінде кофеқайнатқышты бақылау үшін орнатылған." },
+      { id: "scanner", name: "Сканер", purpose: "Қағаздағы мәтін мен суретті цифрлық файлға айналдыру", how: "Оптикалық датчик бетті сканерлеп, нүктелер (пиксельдер) матрицасын құрады.", where: "Құжат айналымында, мұрағатта, мектепте, банкіде", example: "Анықтаманы немесе суретті PDF/JPG етіп сақтау", fact: "OCR бағдарламалары сканерленген суреттегі мәтінді өңделетін мәтінге айналдыра алады." },
+      { id: "joystick", name: "Джойстик / Геймпад", purpose: "Ойындар мен тренажерлерде қозғалысты басқару", how: "Тұтқаның немесе түймелердің ауытқу бұрышын сигналға айналдырады.", where: "Компьютерлік ойындарда, авиация және көлік симуляторларында", example: "Ұшқыш тренажерінде бағытты басқару", fact: "Джойстиктер алғаш рет XX ғасырдың басында ұшақтарды басқару үшін ойлап табылған." },
+      { id: "touchscreen", name: "Сенсорлық экран", purpose: "Саусақпен немесе стилуспен тікелей басқару", how: "Сыйымдылық немесе резистивті қабат жанасу нүктесінің координатасын анықтайды.", where: "Смартфондарда, планшеттерде, инфокиоскілерде, банкоматтарда", example: "Экранды басу арқылы қосымшаны ашу", fact: "Сыйымдылық экран адам денесінің әлсіз электр өрісінің өзгерісін сезеді." },
+      { id: "tablet", name: "Графикалық планшет", purpose: "Қаламмен (стилуспен) дәл сурет салу және жазу", how: "Планшет бетіндегі стилустың орны мен басу күшін цифрлық сигналға айналдырады.", where: "Сандық иллюстрацияда, анимацияда, 3D дизайнда, математикада", example: "Суретшінің планшетте иллюстрация салуы", fact: "Кәсіби стилустар қаламның еңкею бұрышы мен 8000-нан астам басу деңгейін ажырата алады." },
+      { id: "barcode", name: "Штрих-код сканері", purpose: "Тауардағы штрих-кодты немесе QR-кодты жылдам оқу", how: "Лазер немесе камера сызықтардың қалыңдығын оқып, сандық кодқа айналдырады.", where: "Дүкендерде, супермаркеттерде, қоймаларда, логистикада", example: "Кассада тауар бағасы мен атауын автоматты анықтау", fact: "Алғашқы штрих-кодпен сканерленген тауар — 1974 жылы сағыз қорабы болған." }
+    ];
+
+    const outputDevices = [
+      { id: "monitor", name: "Монитор", purpose: "Мәтін, сурет, бейне және интерфейсті экранда көрсету", how: "Бейнекартадан келген сигналға сәйкес миллиондаған пиксельдің түсі мен жарығын реттейді.", where: "Барлық дербес компьютерлерде, кеңселерде, бақылау орталықтарында", example: "Сабақ презентациясын немесе кодты экраннан көру", fact: "OLED экрандарда әр пиксель өздігінен жарық береді, сондықтан қара түс өте терең көрінеді." },
+      { id: "printer", name: "Принтер", purpose: "Цифрлық құжат пен суретті қағазға басып шығару", how: "Сия бүрку немесе лазерлік барабан арқылы тонер/сияны қағазға түсіреді.", where: "Мектепте, үйде, кеңседе, баспаханада", example: "Баяндаманы немесе тапсырма парағын қағазға шығару", fact: "3D принтерлер сия орнына пластик, шайыр немесе металл қабаттарын біріктіріп көлемді бұйым жасайды." },
+      { id: "speaker", name: "Колонка (Үндеткіш)", purpose: "Дыбыс пен музыканы бірнеше адамға естірту", how: "Электр тербелісі диффузорды дірілдетіп, ауа толқынын тудырады.", where: "Сынып бөлмелерінде, үй кинотеатрларында, іс-шараларда", example: "Бейнероликтің дыбысын бүкіл сыныпқа естірту", fact: "Дыбыс жиілігі герцпен (Гц) өлшенеді; адам құлағы шамамен 20 Гц – 20 000 Гц аралығын естиді." },
+      { id: "headphones", name: "Құлаққап", purpose: "Дыбысты жеке өзіңе сапалы әрі кедергісіз жеткізу", how: "Құлаққа жақын орналасқан шағын динамиктер электр сигналын дыбыс толқынына айналдырады.", where: "Компьютерлік сыныптарда, кітапханада, жолда, дыбыс монтажында", example: "Басқаларға кедергі келтірмей музыка тыңдау немесе сабақ қарау", fact: "Белсенді шу басу (ANC) технологиясы сыртқы шуға қарсы дыбыс толқынын шығарып, оны бейтараптайды." },
+      { id: "projector", name: "Проектор", purpose: "Кескін мен бейнені үлкен экранға немесе қабырғаға түсіру", how: "Жарық сәулесін LCD/DLP матрицасы мен линза арқылы өткізіп, үлкейтіп көрсетеді.", where: "Мектеп акт залдарында, дәрісханаларда, кинотеатрларда", example: "Мұғалімнің слайдты үлкен тақтаға көрсетуі", fact: "Лазерлік проекторлар шамды жиі ауыстыруды қажет етпей, 20 000 сағаттан астам жұмыс істей алады." },
+      { id: "plotter", name: "Плоттер", purpose: "Өте үлкен пішімді сызбалар, карталар мен постерлер сызу", how: "Қалам немесе басып шығару бастиегі үлкен рулон қағаз бойымен жоғары дәлдікпен қозғалады.", where: "Сәулет бюроларында, инженерлік жобалауда, картографияда", example: "Ғимараттың үлкен масштабты сызбасын шығару", fact: "Плоттерлер сызықтарды өте жоғары дәлдікпен сызатындықтан, инженерлер мен картографтар үшін таптырмас құрал." }
+    ];
+
+    function renderDeviceCards(list, categoryLabel) {
+      return `<div class="grid-3">` + list.map(d => `
+        <div class="card device-card">
+          <span class="badge-tag">${categoryLabel}</span>
+          <div class="device-svg-wrap">${getDeviceSvg(d.id)}</div>
+          <h3>${d.name}</h3>
+          <p><strong>Қолданылуы:</strong> ${d.purpose}</p>
+          <p><strong>Жұмыс істеуі:</strong> ${d.how}</p>
+          <p><strong>Қай жерде:</strong> ${d.where}</p>
+          <p><strong>Мысал:</strong> ${d.example}</p>
+          <p style="color:var(--neon-cyan);"><strong>Қызықты факт:</strong> ${d.fact}</p>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function markTopicRead(num) {
+      if (!state.readTopics.includes(num)) {
+        state.readTopics.push(num);
+        addXp(25, "Зерттеуші");
+        renderTopic(num);
+      }
+    }
+
+    function selectTopic(num, btn) {
+      playSound("click");
+      document.querySelectorAll("#topic-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderTopic(num);
+    }
+
+    function renderTopic(num) {
+      const area = document.getElementById("topic-content-area");
+      const isRead = state.readTopics.includes(num);
+      const readBtn = `<div style="margin-top:20px;">
+        <button class="btn ${isRead ? "" : "btn-primary"}" onclick="markTopicRead(${num})">
+          ${isRead ? "✅ Тақырып оқылды (+25 XP алынды)" : "✔ Тақырыпты оқылды деп белгілеу (+25 XP)"}
+        </button>
+      </div>`;
+
+      if (num === 1) {
+        area.innerHTML = `
+          <h3>1-тақырып. Ақпарат дегеніміз не?</h3>
+          <p style="margin:10px 0;"><strong>Ақпарат</strong> — бұл қоршаған орта мен құбылыстар туралы адам қабылдайтын және түсінетін мәліметтер.</p>
+          <div class="grid-2" style="margin:14px 0;">
+            <div class="card">
+              <h4>Ақпарат түрлері</h4>
+              <ul style="padding-left:18px; margin-top:8px;">
+                <li><strong>Мәтіндік:</strong> кітап, хабарлама, құжат</li>
+                <li><strong>Сандық:</strong> бағалар, есептеулер, статистика</li>
+                <li><strong>Графикалық:</strong> суреттер, схемалар, фотолар</li>
+                <li><strong>Дыбыстық:</strong> ән, сөйлеу, табиғат дыбысы</li>
+                <li><strong>Бейне:</strong> фильмдер, бейнесабақтар</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Ақпаратты қабылдау және өңдеу</h4>
+              <p style="margin-top:8px;">Адам ақпаратты сезім мүшелері арқылы қабылдайды, ал компьютер — арнайы құрылғылар арқылы. Қабылданған ақпарат салыстырылады, есептеледі, сұрыпталады және жаңа нәтиже түрінде шығарылады.</p>
+              <p style="margin-top:8px; color:var(--neon-cyan);"><strong>Мысал:</strong> Мұғалімнің сұрағын есту (қабылдау) → ойлану (өңдеу) → жауап беру (шығару).</p>
+            </div>
+          </div>
+          ${readBtn}
+        `;
+      } else if (num === 2) {
+        area.innerHTML = `
+          <h3>2-тақырып. Ақпаратты енгізу құрылғылары</h3>
+          <p style="margin:8px 0 16px;">Сыртқы әлемдегі мәліметтерді компьютер түсінетін цифрлық сигналға айналдыратын құрылғылар.</p>
+          ${renderDeviceCards(inputDevices, "ЕНГІЗУ ҚҰРЫЛҒЫСЫ")}
+          ${readBtn}
+        `;
+      } else if (num === 3) {
+        area.innerHTML = `
+          <h3>3-тақырып. Ақпаратты шығару құрылғылары</h3>
+          <p style="margin:8px 0 16px;">Компьютер өңдеген нәтижені адамға көрінетін, естілетін немесе басылған түрде ұсынатын құрылғылар.</p>
+          ${renderDeviceCards(outputDevices, "ШЫҒАРУ ҚҰРЫЛҒЫСЫ")}
+          ${readBtn}
+        `;
+      } else if (num === 4) {
+        area.innerHTML = `
+          <h3>4-тақырып. Енгізу және шығару құрылғыларының айырмашылығы</h3>
+          <p style="margin:8px 0;"><strong>Енгізу құрылғылары</strong> ақпаратты компьютердің <em>ішіне</em> береді, ал <strong>шығару құрылғылары</strong> өңделген нәтижені <em>сыртқа</em> шығарады.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Салыстыру өлшемі</th>
+                <th>Енгізу құрылғылары</th>
+                <th>Шығару құрылғылары</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Басты қызметі</td>
+                <td>Деректер мен командаларды жіберу</td>
+                <td>Нәтижені көрсету, дыбыстау, басып шығару</td>
+              </tr>
+              <tr>
+                <td>Сигнал бағыты</td>
+                <td>Құрылғы → Компьютер</td>
+                <td>Компьютер → Құрылғы</td>
+              </tr>
+              <tr>
+                <td>Мысалдары</td>
+                <td>Пернетақта, тінтуір, микрофон, сканер</td>
+                <td>Монитор, принтер, колонка, проектор</td>
+              </tr>
+              <tr>
+                <td>Ерекше жағдай</td>
+                <td colspan="2">Сенсорлық экран әрі енгізу, әрі шығару қызметін атқарады.</td>
+              </tr>
+            </tbody>
+          </table>
+          ${readBtn}
+        `;
+      } else if (num === 5) {
+        area.innerHTML = `
+          <h3>5-тақырып. Ақпараттың компьютерде өту жолы</h3>
+          <p style="margin:8px 0;">Анимацияны іске қосып, деректердің қалай өңделетінін бақылаңыз:</p>
+          <div class="flow-pipeline" id="flow-steps">
+            <div class="flow-step" data-step="0"><strong>1. Енгізу</strong><br><small>Пернетақта / Микрофон</small></div>
+            <div class="flow-step" data-step="1"><strong>2. ЖЖҚ</strong><br><small>Жедел жадқа түсу</small></div>
+            <div class="flow-step" data-step="2"><strong>3. Процессор</strong><br><small>Арифметика & Логика</small></div>
+            <div class="flow-step" data-step="3"><strong>4. Сақтау</strong><br><small>SSD / Диск</small></div>
+            <div class="flow-step" data-step="4"><strong>5. Шығару</strong><br><small>Монитор / Принтер</small></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="animateDataFlow()">▶ Анимацияны іске қосу</button>
+          ${readBtn}
+        `;
+      } else if (num === 6) {
+        area.innerHTML = `
+          <h3>6-тақырып. Құрылғылардың күнделікті өмірде қолданылуы</h3>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="card"><h4>🏫 Мектепте</h4><p>Интерактивті тақта/проектор, компьютер сыныбында пернетақта мен тінтуір, құжаттарға принтер мен сканер.</p></div>
+            <div class="card"><h4>🏠 Үйде</h4><p>Сабақ оқуға монитор мен пернетақта, бейнеқоңырауға веб-камера мен микрофон, музыкаға құлаққап.</p></div>
+            <div class="card"><h4>💼 Кеңседе</h4><p>Есептер теру, құжат сканерлеу, келісімшарт басып шығару, жиналыста проектор қолдану.</p></div>
+            <div class="card"><h4>🏥 Ауруханада</h4><p>Талдау нәтижелерін экранда көрсету, рентген/құжат сканерлеу, мәлімет енгізу және анықтама басу.</p></div>
+            <div class="card"><h4>🛒 Дүкенде</h4><p>Штрих-код сканерімен тауарды оқу, сенсорлық касса экраны және чек принтері.</p></div>
+          </div>
+          ${readBtn}
+        `;
+      }
+    }
+
+    let flowTimer = null;
+    function animateDataFlow() {
+      playSound("click");
+      clearInterval(flowTimer);
+      const steps = document.querySelectorAll("#flow-steps .flow-step");
+      let i = 0;
+      steps.forEach(s => s.classList.remove("active-step"));
+      flowTimer = setInterval(() => {
+        steps.forEach(s => s.classList.remove("active-step"));
+        if (i < steps.length) {
+          steps[i].classList.add("active-step");
+          playSound("click");
+          i++;
+        } else {
+          clearInterval(flowTimer);
+        }
+      }, 650);
+    }
+
+    // ================= 8 ИНТЕРАКТИВТІ ОЙЫН =================
+    function markGameDone(gameNum, score, summary) {
+      if (!state.completedGames.includes(gameNum)) {
+        state.completedGames.push(gameNum);
+      }
+      addXp(score, "Ойыншы");
+      const stage = document.getElementById("game-stage");
+      stage.innerHTML += `
+        <div class="card" style="margin-top:16px; border-color:var(--neon-green);">
+          <h4>Ойын нәтижесі: +${score} XP</h4>
+          <p style="margin-top:6px;">${summary}</p>
+          <button class="btn btn-sm" style="margin-top:10px;" onclick="startGame(${gameNum})">Қайта ойнау</button>
+        </div>
+      `;
+    }
+
+    function startGame(num) {
+      playSound("click");
+      const stage = document.getElementById("game-stage");
+      if (num === 1) {
+        // 1. Құрылғыны тап
+        const qList = [
+          { id: "scanner", q: "Суреттегі құрылғыны табыңыз:", ans: "Сканер", opts: ["Принтер", "Сканер", "Колонка", "Джойстик"] },
+          { id: "plotter", q: "Үлкен сызбалар сызатын құрылғы қалай аталады?", ans: "Плоттер", opts: ["Плоттер", "Веб-камера", "Тінтуір", "Құлаққап"] }
+        ];
+        let idx = 0, score = 0;
+        function drawQ1() {
+          const item = qList[idx];
+          stage.innerHTML = `<h3>1. «Құрылғыны тап» (${idx + 1}/${qList.length})</h3>
+            <div class="device-svg-wrap" style="margin:12px 0;">${getDeviceSvg(item.id)}</div>
+            <p>${item.q}</p>` + item.opts.map(o => `<button class="btn option-btn" onclick="pickQ1('${o}')">${o}</button>`).join("");
+        }
+        window.pickQ1 = (chosen) => {
+          const item = qList[idx];
+          if (chosen === item.ans) { score += 15; playSound("win"); } else { playSound("err"); }
+          idx++;
+          if (idx < qList.length) drawQ1();
+          else markGameDone(1, score, `Ұпай: ${score}. Дұрыс жауаптар: 1) Сканер, 2) Плоттер.`);
+        };
+        drawQ1();
+      } else if (num === 2) {
+        // 2. Қай топқа жатады?
+        const items = [
+          { name: "Микрофон", type: "Енгізу" },
+          { name: "Проектор", type: "Шығару" },
+          { name: "Штрих-код сканері", type: "Енгізу" },
+          { name: "Құлаққап", type: "Шығару" }
+        ];
+        let i = 0, score = 0;
+        function drawQ2() {
+          const cur = items[i];
+          stage.innerHTML = `<h3>2. «Қай топқа жатады?» (${i + 1}/${items.length})</h3>
+            <p style="font-size:1.2rem; margin:14px 0;">Құрылғы: <strong>${cur.name}</strong></p>
+            <button class="btn btn-primary" onclick="pickQ2('Енгізу')">⬅ Енгізу құрылғысы</button>
+            <button class="btn btn-secondary" onclick="pickQ2('Шығару')">➡ Шығару құрылғысы</button>`;
+        }
+        window.pickQ2 = (t) => {
+          if (t === items[i].type) { score += 10; playSound("win"); } else { playSound("err"); }
+          i++;
+          if (i < items.length) drawQ2();
+          else markGameDone(2, score, `Ұпай: ${score}. Дұрыс топтар: Микрофон — Енгізу, Проектор — Шығару, Штрих-код сканері — Енгізу, Құлаққап — Шығару.`);
+        };
+        drawQ2();
+      } else if (num === 3) {
+        // 3. Сәйкестендір
+        stage.innerHTML = `<h3>3. «Сәйкестендір» — Атауы мен қызметін сәйкестендіріңіз</h3>
+          <p style="margin:8px 0;">Әр құрылғыға дұрыс қызметті таңдаңыз:</p>
+          <div style="margin:10px 0;">
+            <label>1) Графикалық планшет: </label>
+            <select id="m1" style="padding:8px; border-radius:8px;">
+              <option value="">-- Таңдаңыз --</option>
+              <option value="ok">Стилуспен сурет салу және сызу</option>
+              <option value="no">Дыбысты қатты шығару</option>
+            </select>
+          </div>
+          <div style="margin:10px 0;">
+            <label>2) Монитор: </label>
+            <select id="m2" style="padding:8px; border-radius:8px;">
+              <option value="">-- Таңдаңыз --</option>
+              <option value="no">Қағазды сканерлеу</option>
+              <option value="ok">Визуалды ақпаратты экранда көрсету</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="checkMatch3()">Тексеру</button>`;
+        window.checkMatch3 = () => {
+          let sc = 0;
+          if (document.getElementById("m1").value === "ok") sc += 15;
+          if (document.getElementById("m2").value === "ok") sc += 15;
+          markGameDone(3, sc, `Ұпай: ${sc}/30. 1) Графикалық планшет — стилуспен сурет салу; 2) Монитор — экранда көрсету.`);
+        };
+      } else if (num === 4) {
+        // 4. Құпия құрылғы
+        stage.innerHTML = `<h3>4. «Құпия құрылғы» — Жұмбақты шеш</h3>
+          <p style="margin:12px 0; font-style:italic;">«Тілсіз өзі сөйлейді, көзіңмен көресің, сурет пен әріпті жарықпен береді.» — Бұл не?</p>
+          <button class="btn option-btn" onclick="ans4(true)">Монитор</button>
+          <button class="btn option-btn" onclick="ans4(false)">Пернетақта</button>
+          <button class="btn option-btn" onclick="ans4(false)">Тінтуір</button>`;
+        window.ans4 = (ok) => {
+          markGameDone(4, ok ? 20 : 0, "Дұрыс жауап: Монитор.");
+        };
+      } else if (num === 5) {
+        // 5. Жылдам жауап
+        stage.innerHTML = `<h3>5. «Жылдам жауап» — Викторина</h3>
+          <p style="margin:12px 0;">Қай құрылғы дауыс арқылы ақпарат енгізеді?</p>
+          <button class="btn option-btn" onclick="ans5(true)">Микрофон</button>
+          <button class="btn option-btn" onclick="ans5(false)">Принтер</button>
+          <button class="btn option-btn" onclick="ans5(false)">Проектор</button>`;
+        window.ans5 = (ok) => {
+          markGameDone(5, ok ? 20 : 0, "Дұрыс жауап: Микрофон.");
+        };
+      } else if (num === 6) {
+        // 6. Қате тап
+        stage.innerHTML = `<h3>6. «Қате тап» — Тұжырымдағы қатені анықта</h3>
+          <p style="margin:12px 0;">Қай тұжырым қате?</p>
+          <button class="btn option-btn" onclick="ans6(false)">Пернетақта — енгізу құрылғысы</button>
+          <button class="btn option-btn" onclick="ans6(true)">Сканер — қағазға мәтін басып шығаратын құрылғы</button>
+          <button class="btn option-btn" onclick="ans6(false)">Колонка — дыбыс шығару құрылғысы</button>`;
+        window.ans6 = (ok) => {
+          markGameDone(6, ok ? 20 : 0, "Қате тұжырым екіншісі: қағазға басып шығаратын құрылғы — принтер, ал сканер құжатты цифрлайды.");
+        };
+      } else if (num === 7) {
+        // 7. Компьютерді құрастыр
+        stage.innerHTML = `<h3>7. «Компьютерді құрастыр»</h3>
+          <p style="margin:10px 0;">Жұмыс орнына қажетті құрылғыларды белгілеңіз:</p>
+          <label style="display:block; margin:6px 0;"><input type="checkbox" id="c1"> Монитор (шығару)</label>
+          <label style="display:block; margin:6px 0;"><input type="checkbox" id="c2"> Пернетақта (енгізу)</label>
+          <label style="display:block; margin:6px 0;"><input type="checkbox" id="c3"> Тінтуір (енгізу)</label>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="checkBuild7()">Құрастыруды аяқтау</button>`;
+        window.checkBuild7 = () => {
+          const allOk = document.getElementById("c1").checked && document.getElementById("c2").checked && document.getElementById("c3").checked;
+          markGameDone(7, allOk ? 25 : 10, "Негізгі жиынтық: Монитор, Пернетақта және Тінтуір.");
+        };
+      } else if (num === 8) {
+        // 8. IT миллионер
+        stage.innerHTML = `<h3>8. «IT миллионер»</h3>
+          <p style="margin:12px 0;">Деректер компьютерде өңделу кезінде қай бөлікте есептеледі?</p>
+          <button class="btn option-btn" onclick="ans8(true)">Процессорда (CPU)</button>
+          <button class="btn option-btn" onclick="ans8(false)">Колонкада</button>
+          <button class="btn option-btn" onclick="ans8(false)">Веб-камерада</button>`;
+        window.ans8 = (ok) => {
+          markGameDone(8, ok ? 30 : 0, "Дұрыс жауап: Процессорда (CPU).");
+        };
+      }
+    }
+
+    // ================= 15 СҰРАҚТЫҚ ТЕСТ =================
+    const quizQuestions = [
+      { q: "1. Ақпарат дегеніміз не?", opts: ["Қоршаған орта туралы мәліметтер", "Тек қана ток көзі", "Компьютердің сыртқы қабығы", "Тек сурет файлы"], ans: 0, exp: "Ақпарат — адам немесе құрылғы қабылдайтын мәліметтер." },
+      { q: "2. Қайсысы енгізу құрылғысы?", opts: ["Монитор", "Пернетақта", "Принтер", "Колонка"], ans: 1, exp: "Пернетақта мәтін мен командаларды компьютерге енгізеді." },
+      { q: "3. Қайсысы шығару құрылғысы?", opts: ["Микрофон", "Сканер", "Проектор", "Тінтуір"], ans: 2, exp: "Проектор кескін мен бейнені үлкен экранға шығарады." },
+      { q: "4. Қағаздағы құжатты цифрлық түрге айналдыратын құрылғы:", opts: ["Сканер", "Плоттер", "Құлаққап", "Джойстик"], ans: 0, exp: "Сканер баспа құжатты немесе суретті цифрлық форматқа түсіреді." },
+      { q: "5. Дыбысты компьютерге енгізу құрылғысы:", opts: ["Микрофон", "Колонка", "Монитор", "Принтер"], ans: 0, exp: "Микрофон дыбыс тербелісін сигналға айналдырып енгізеді." },
+      { q: "6. Үлкен масштабты сызбаларды сызатын құрылғы:", opts: ["Плоттер", "Веб-камера", "Тінтуір", "Құлаққап"], ans: 0, exp: "Плоттер үлкен сызбалар мен схемаларды сызуға арналған." },
+      { q: "7. Дүкен кассасында тауар кодын оқитын құрылғы:", opts: ["Штрих-код сканері", "Проектор", "Плоттер", "Колонка"], ans: 0, exp: "Штрих-код сканері тауар кодын жылдам оқиды." },
+      { q: "8. Суретшілер стилуспен жұмыс істейтін құрылғы:", opts: ["Графикалық планшет", "Принтер", "Сканер", "Колонка"], ans: 0, exp: "Графикалық планшет қаламмен дәл сызуға мүмкіндік береді." },
+      { q: "9. Әрі енгізу, әрі шығару қызметін атқаратын экран:", opts: ["Сенсорлық экран", "Тек колонка", "Тек тінтуір", "Тек сканер"], ans: 0, exp: "Сенсорлық экран кескінді көрсетеді әрі жанасуды қабылдайды." },
+      { q: "10. Бейнеқоңырауда бейне түсіретін құрылғы:", opts: ["Веб-камера", "Принтер", "Плоттер", "Құлаққап"], ans: 0, exp: "Веб-камера бейнені түсіріп компьютерге береді." },
+      { q: "11. Дыбысты жеке тыңдауға арналған құрылғы:", opts: ["Құлаққап", "Проектор", "Сканер", "Пернетақта"], ans: 0, exp: "Құлаққап дыбысты жеке қолданушыға бағыттайды." },
+      { q: "12. Ақпараттың өту тізбегіндегі дұрыс рет:", opts: ["Енгізу → Өңдеу → Шығару", "Шығару → Өңдеу → Енгізу", "Өңдеу → Шығару → Енгізу", "Тек шығару"], ans: 0, exp: "Алдымен ақпарат енгізіледі, өңделеді, содан соң шығарылады." },
+      { q: "13. Қайсысы дыбыстық ақпаратқа мысал?", opts: ["Әуен немесе сөйлеу", "Кесте", "Фотосурет", "Сандық баға"], ans: 0, exp: "Әуен мен сөйлеу — дыбыстық ақпарат." },
+      { q: "14. Құжатты қағазға басып шығаратын құрылғы:", opts: ["Принтер", "Сканер", "Микрофон", "Тінтуір"], ans: 0, exp: "Принтер құжатты қағазға басып шығарады." },
+      { q: "15. Ойындарда бағытты басқаруға ыңғайлы құрылғы:", opts: ["Джойстик / Геймпад", "Монитор", "Принтер", "Сканер"], ans: 0, exp: "Джойстик/геймпад ойын қозғалыстарын басқаруға арналған." }
+    ];
+
+    let qIndex = 0, qScore = 0, qAnswered = false;
+
+    function renderQuiz() {
+      const stage = document.getElementById("quiz-stage");
+      if (qIndex >= quizQuestions.length) {
+        const pct = Math.round((qScore / quizQuestions.length) * 100);
+        if (pct >= 60) {
+          addXp(qScore * 5, "Тест шебері");
+        } else {
+          addXp(qScore * 3);
+        }
+        stage.innerHTML = `
+          <h3>Тест аяқталды!</h3>
+          <p style="font-size:1.2rem; margin:12px 0;">Нәтиже: <strong>${qScore} / ${quizQuestions.length}</strong> (${pct}%)</p>
+          <button class="btn btn-primary" onclick="restartQuiz()">Тестті қайта тапсыру</button>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[qIndex];
+      qAnswered = false;
+      stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <strong>Сұрақ ${qIndex + 1} / ${quizQuestions.length}</strong>
+          <span>Ұпай: ${qScore}</span>
+        </div>
+        <h3 style="margin-bottom:12px;">${item.q}</h3>
+        <div>
+          ${item.opts.map((opt, idx) => `<button class="btn option-btn" id="q-opt-${idx}" onclick="answerQuiz(${idx})">${opt}</button>`).join("")}
+        </div>
+        <div id="q-feedback" style="margin-top:12px;"></div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizQuestions[qIndex];
+      const fb = document.getElementById("q-feedback");
+      document.getElementById(`q-opt-${item.ans}`).classList.add("correct");
+      if (idx === item.ans) {
+        qScore++;
+        playSound("win");
+        fb.innerHTML = `<p style="color:var(--neon-green); font-weight:700;">✔ Дұрыс! (+1)</p><p style="color:var(--text-muted);">${item.exp}</p>`;
+      } else {
+        document.getElementById(`q-opt-${idx}`).classList.add("wrong");
+        playSound("err");
+        fb.innerHTML = `<p style="color:var(--neon-pink); font-weight:700;">✘ Қате. Дұрыс жауап: ${item.opts[item.ans]}</p><p style="color:var(--text-muted);">${item.exp}</p>`;
+      }
+      fb.innerHTML += `<button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="qIndex++; renderQuiz();">Келесі сұрақ →</button>`;
+    }
+
+    function restartQuiz() {
+      qIndex = 0;
+      qScore = 0;
+      renderQuiz();
+    }
+
+    // ================= QR-КОД ГЕНЕРАТОРЫ =================
+    let qrInstance = null, qrZoomInstance = null;
+
+    function getActiveUrl() {
+      if (state.customUrl && state.customUrl.trim()) return state.customUrl.trim();
+      const loc = window.location.href;
+      if (loc && loc.startsWith("http")) return loc;
+      return "";
+    }
+
+    function renderQrCodes() {
+      const url = getActiveUrl();
+      const input = document.getElementById("site-url-input");
+      const linkEl = document.getElementById("live-url-link");
+      const noteEl = document.getElementById("qr-status-note");
+      const mainBox = document.getElementById("qrcode-container");
+      const heroBox = document.getElementById("hero-qr-preview");
+
+      mainBox.innerHTML = "";
+      heroBox.innerHTML = "";
+
+      if (url) {
+        input.value = url;
+        linkEl.href = url;
+        linkEl.textContent = url;
+        noteEl.textContent = "Сайт мекенжайы бойынша QR-код жасалды. Телефон камерасымен сканерлеп тексеріңіз.";
+        qrInstance = new QRCode(mainBox, { text: url, width: 170, height: 170 });
+        new QRCode(heroBox, { text: url, width: 84, height: 84 });
+      } else {
+        input.value = "";
+        linkEl.href = "#";
+        linkEl.textContent = "Әлі жарияланбаған (жергілікті файл)";
+        noteEl.textContent = "Сайт интернетке жарияланбаған. QR-кодты нақты іске қосу үшін сайтты GitHub Pages немесе басқа хостингке жариялап, сол URL мекенжайын енгізіңіз.";
+        mainBox.innerHTML = `<div style="color:#0f172a; padding:12px; font-size:0.85rem; max-width:170px;">Сайт жарияланғаннан кейін нақты URL енгізіңіз</div>`;
+      }
+    }
+
+    function applyCustomUrl() {
+      state.customUrl = document.getElementById("site-url-input").value.trim();
+      saveState();
+      renderQrCodes();
+    }
+
+    function openQrZoom() {
+      const url = getActiveUrl();
+      if (!url) {
+        alert("Алдымен жарияланған сайттың нақты URL мекенжайын енгізіңіз.");
+        return;
+      }
+      const zoomBox = document.getElementById("qrcode-zoom-box");
+      zoomBox.innerHTML = "";
+      qrZoomInstance = new QRCode(zoomBox, { text: url, width: 240, height: 240 });
+      document.getElementById("qr-zoom-url").textContent = url;
+      document.getElementById("qr-zoom-modal").classList.add("open");
+    }
+
+    function closeQrZoom() {
+      document.getElementById("qr-zoom-modal").classList.remove("open");
+    }
+
+    function downloadQrPng() {
+      const url = getActiveUrl();
+      if (!url) {
+        alert("Алдымен жарияланған сайттың нақты URL мекенжайын енгізіңіз.");
+        return;
+      }
+      const canvas = document.querySelector("#qrcode-container canvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.download = "it-world-qrcode.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
+
+    // ================= AI КӨМЕКШІ — IT BOT =================
+    // ЕСКЕРТПЕ: Қауіпсіздік үшін API кілтін тікелей фронтендке жазбаңыз.
+    // Серверлік прокси немесе орта айнымалысы қосылғанда төмендегі AI_ENDPOINT мәнін көрсетіңіз.
+    const AI_ENDPOINT = ""; // мысалы: "/api/it-bot"
+
+    function openAiChat() {
+      document.getElementById("ai-modal").classList.add("open");
+      renderInitialBotGreeting();
+    }
+
+    function toggleAiChat() {
+      const modal = document.getElementById("ai-modal");
+      modal.classList.toggle("open");
+      if (modal.classList.contains("open")) renderInitialBotGreeting();
+    }
+
+    let greeted = false;
+    function renderInitialBotGreeting() {
+      if (greeted) return;
+      greeted = true;
+      document.getElementById("ai-mode-badge").textContent = AI_ENDPOINT
+        ? "Онлайн AI API қосылған"
+        : "Демо режим (API кілті қосылмаған)";
+      appendMessage("bot", "Сәлем! Мен — IT BOT. Ақпаратты енгізу және шығару құрылғылары бойынша кез келген сұрақты қазақ тілінде қоя аласыз.");
+    }
+
+    function appendMessage(sender, text) {
+      const box = document.getElementById("ai-messages");
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function quickAsk(q) {
+      document.getElementById("ai-input").value = q;
+      sendAiMessage();
+    }
+
+    async function sendAiMessage() {
+      const input = document.getElementById("ai-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      appendMessage("user", text);
+      playSound("click");
+
+      if (AI_ENDPOINT) {
+        try {
+          const res = await fetch(AI_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: text, language: "kk", topic: "Ақпаратты енгізу және шығару құрылғылары" })
+          });
+          const data = await res.json();
+          appendMessage("bot", data.reply || "Жауап алынды.");
+          return;
+        } catch (err) {
+          appendMessage("bot", "[Демо режим — серверлік API байланысы уақытша қолжетімсіз]\n" + localDemoReply(text));
+          return;
+        }
+      }
+
+      appendMessage("bot", "[Демо режим]\n" + localDemoReply(text));
+    }
+
+    function localDemoReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes("принтер") && s.includes("сканер")) {
+        return "Принтер — компьютердегі құжатты қағазға басып шығарады (шығару құрылғысы). Ал сканер — қағаздағы мәтін мен суретті цифрлық файлға айналдырады (енгізу құрылғысы).";
+      }
+      if (s.includes("енгізу")) {
+        return "Ақпаратты енгізу құрылғылары — сыртқы мәлімет пен командаларды компьютерге беретін құралдар. Мысалы: пернетақта, тінтуір, микрофон, сканер, веб-камера.";
+      }
+      if (s.includes("монитор")) {
+        return "Монитор — мәтін, сурет, бейне және басқару интерфейсін экранда көрсететін негізгі шығару құрылғысы.";
+      }
+      if (s.includes("микрофон")) {
+        return "Микрофон дыбыс тербелісін электр сигналына айналдырып, компьютерге енгізеді.";
+      }
+      if (s.includes("тест")) {
+        return "Шағын тест сұрағы:\nҚайсысы шығару құрылғысы? А) Пернетақта, Ә) Монитор, Б) Сканер, В) Тінтуір.\nДұрыс жауап: Ә) Монитор.";
+      }
+      return "Қысқаша түсіндірме: компьютер ақпаратты енгізу құрылғылары арқылы қабылдайды, процессорда өңдейді және шығару құрылғылары арқылы көрсетеді. Тағы қандай құрылғы туралы білгіңіз келеді?";
+    }
+
+    // ================= ҚОСЫМША БӨЛІМДЕР ЖӘНЕ СЕРТИФИКАТ =================
+    const facts = [
+      "Алғашқы компьютерлік тінтуір ағаштан жасалған.",
+      "Сенсорлық экран әрі енгізу, әрі шығару қызметін атқара алады.",
+      "Штрих-код алғаш рет 1974 жылы саудада қолданылды.",
+      "3D принтерлер көлемді бұйымдарды қабат-қабат басып шығарады."
+    ];
+    let factIdx = 0;
+
+    function nextFact() {
+      factIdx = (factIdx + 1) % facts.length;
+      document.getElementById("fact-text").textContent = facts[factIdx];
+    }
+
+    function initDailyQuestion() {
+      document.getElementById("daily-q-text").textContent = "Құжатты қағазға басып шығаратын құрылғы қалай аталады?";
+      const opts = ["Принтер", "Сканер", "Микрофон"];
+      const box = document.getElementById("daily-q-options");
+      box.innerHTML = opts.map(o => `<button class="btn btn-sm" style="margin-right:6px; margin-top:6px;" onclick="checkDaily('${o}')">${o}</button>`).join("");
+    }
+
+    function checkDaily(val) {
+      const res = document.getElementById("daily-q-result");
+      if (val === "Принтер") {
+        res.textContent = "Дұрыс! Принтер — шығару құрылғысы.";
+        if (!state.badges.includes("Алғашқы қадам")) addXp(15, "Алғашқы қадам");
+      } else {
+        res.textContent = "Қайта ойланып көріңіз: қағазға басатын құрылғы қалай аталады?";
+        playSound("err");
+      }
+    }
+
+    function issueCertificate() {
+      const name = document.getElementById("student-name-input").value.trim();
+      if (name) {
+        state.studentName = name;
+        saveState();
+      }
+      document.getElementById("cert-student-name").textContent = state.studentName || "Құрметті Оқушы";
+      document.getElementById("cert-date").textContent = new Date().toLocaleDateString("kk-KZ");
+      playSound("win");
+    }
+
+    // ================= АНИМАЦИЯЛЫҚ ПЕЙД-СКРОЛЛ =================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll("section.section-block").forEach(sec => observer.observe(sec));
+
+    // ================= БАСТАПҚЫ ІСКЕ ҚОСУ =================
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("sound-btn").textContent = state.soundOn ? "🔊 Дыбыс" : "🔇 Дыбыс";
+    document.getElementById("fact-text").textContent = facts[0];
+    document.getElementById("student-name-input").value = state.studentName || "";
+    document.getElementById("cert-student-name").textContent = state.studentName || "Құрметті Оқушы";
+    document.getElementById("cert-date").textContent = new Date().toLocaleDateString("kk-KZ");
+
+    renderTopic(1);
+    startGame(1);
+    renderQuiz();
+    renderQrCodes();
+    initDailyQuestion();
+    updateHud();
+  </script>
+</body>
+</html>
